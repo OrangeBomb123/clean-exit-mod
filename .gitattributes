@@ -1,0 +1,11 @@
+# Normalize text files; keep shell scripts LF so the Gradle wrapper works on Linux/macOS too.
+* text=auto
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Binary assets
+*.jar binary
+*.png binary
+*.webp binary
+*.zip binary

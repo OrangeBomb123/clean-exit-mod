@@ -1,0 +1,38 @@
+plugins {
+    // 26.x 线用原生 loom（无 remap 后缀），依赖一律走 implementation。
+    id 'net.fabricmc.fabric-loom' version "1.17.21"
+    id 'maven-publish'
+}
+
+group = "com.orangebomb123.cleanexit"
+version = "0.1.0"
+
+dependencies {
+    // 26.1 起 Minecraft 不再混淆，官方类名直接可用，因此没有映射声明。
+    minecraft "com.mojang:minecraft:26.3"
+    implementation "net.fabricmc:fabric-loader:0.20.1"
+
+    // CleanExit 不依赖 Fabric API（AC-12：单独安装或带 Fabric API 都要能跑）。
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+processResources {
+    filesMatching('fabric.mod.json') {
+        expand "version": version
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// 目标 Java 版本用 toolchain 声明；fooja 不可达时由 gradle.properties 的
+// org.gradle.java.installations.paths 指向本机 JDK 25。
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}

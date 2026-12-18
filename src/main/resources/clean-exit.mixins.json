@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.orangebomb123.cleanexit.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MinecraftShutdownMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

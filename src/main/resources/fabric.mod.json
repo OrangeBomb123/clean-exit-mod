@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "clean-exit",
+  "version": "${version}",
+  "name": "CleanExit",
+  "description": "Ensures a clean JVM exit after a normal Minecraft shutdown: after vanilla finished saving and closing its resources, waits a short grace period, logs the remaining non-daemon threads, then forces System.exit(0) (with Runtime.halt(0) as fallback) before the client shutdown watchdog can generate a bogus crash report.",
+  "authors": [
+    "OrangeBomb123"
+  ],
+  "license": "MIT",
+  "icon": "assets/clean-exit/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.orangebomb123.cleanexit.CleanExit"
+    ]
+  },
+  "mixins": [
+    "clean-exit.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}
