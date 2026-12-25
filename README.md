@@ -1,5 +1,7 @@
 # CleanExit
 
+[![CI/CD](https://github.com/OrangeBomb123/clean-exit-mod/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/OrangeBomb123/clean-exit-mod/actions/workflows/ci-cd.yml)
+
 客户端 Fabric 模组（Minecraft **26.3** / Fabric Loader **0.20.1** / Java **25**）：正常关闭游戏后，
 在客户端关停看门狗（`ClientShutdownWatchdog`，post-main 约 15 秒）触发之前，确保 JVM 干净退出，
 不再生成 `Client shutdown from post-main` 假崩溃报告。
@@ -101,6 +103,29 @@ gradlew.bat test
 单元测试覆盖：配置缺失/损坏/坏值/超上限截断、忽略正则、日志写入与轮转、残留线程过滤
 （非 daemon / daemon / `CleanExit-*` / 系统线程 / 看门狗），以及 `dryRun=true` 的完整协调流程
 （不退出 JVM）。真机验收项见 [`TESTING.md`](TESTING.md)。
+
+## CI/CD 与发版
+
+工作流：[`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml)
+
+| 触发 | 云端动作 |
+| --- | --- |
+| 推送到 `main` / PR / 手动 `workflow_dispatch` | Ubuntu runner 上用 Temurin JDK 25 执行 `./gradlew build`（含 14 个单元测试），把 `build/libs/clean-exit-*.jar` 上传为构建产物 |
+| 推送 `v*` 标签（如 `v0.1.0`） | 先构建并校验标签与 `gradle.properties` 的 `version` 一致，然后创建 GitHub Release，只附带主 jar `clean-exit-<version>.jar` |
+
+版本号只在 `gradle.properties` 的 `version` 一处维护。发布新版本：
+
+```sh
+# 1. 修改 gradle.properties 里的 version，例如 0.1.1，提交并推送
+git commit -am "Bump version to 0.1.1"
+git push
+
+# 2. 打标签并推送，云端自动构建并发布 Release
+git tag v0.1.1
+git push origin v0.1.1
+```
+
+带连字符的标签（如 `v0.2.0-beta.1`）会自动标记为 Pre-release。若标签与 `version` 不一致，构建会直接失败，不会发出错误的包。
 
 ## 许可
 

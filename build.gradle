@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.orangebomb123.cleanexit"
-version = "0.1.0"
+// 版本号单一来源：gradle.properties 里的 version（CI 发版也读它，改了它再打 vX.Y.Z 标签）。
 
 dependencies {
     // 26.1 起 Minecraft 不再混淆，官方类名直接可用，因此没有映射声明。
@@ -28,8 +28,8 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
-// 目标 Java 版本用 toolchain 声明；fooja 不可达时由 gradle.properties 的
-// org.gradle.java.installations.paths 指向本机 JDK 25。
+// 目标 Java 版本用 toolchain 声明；CI 由 setup-java 提供 JDK 25，本机可在
+// ~/.gradle/gradle.properties 里用 org.gradle.java.installations.paths 指向本地 JDK 25。
 java {
     withSourcesJar()
     toolchain {
